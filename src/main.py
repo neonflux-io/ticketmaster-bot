@@ -188,6 +188,8 @@ async def main_async(args: argparse.Namespace | None = None) -> int:
     if args.parallel:
         from src.orchestrator.parallel import ParallelCoordinator
 
+import utils.transport
+import utils.session
         if not config.accounts:
             log.error("--parallel requires at least one account in accounts.yaml")
             return 2
